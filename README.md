@@ -1,6 +1,59 @@
-# Data lapangan ESP32 ke Google Sheets
+# Semua uji lolos. Kok penggunanya masih kesal?
 
-Kode untuk video episode 13 di playlist [belajar-github](https://www.youtube.com/playlist?list=PLVjcIQtGWufE). Lampu taman mencatat kapan tombolnya ditekan, lalu mengirim catatannya ke Google Sheets. Dari situ kita tahu apa yang perlu diperbaiki di versi berikutnya.
+![Penjaga taman menekan tombol lampu jam 05.10](gambar/data-lapangan.png)
+
+Lampu taman ini sudah betul. Unit test-nya hijau semua. Jam 5 pagi mati, persis seperti permintaan.
+
+Tapi hampir tiap pagi, sekitar jam **05.10**, ada yang menekan tombolnya. Lampunya dinyalakan lagi.
+
+Tidak ada yang protes. Tidak ada yang melapor. Kita yang membuatnya malah tidak tahu apa-apa. Padahal alatnya tahu, cuma belum pernah kita suruh cerita.
+
+## Kenapa ini menarik?
+
+- **Alatnya yang melapor.** Kalian tidak perlu menunggui taman.
+- **Datanya masuk ke Google Sheets.** Gratis, bisa dibuka di HP, dan langsung bisa dihitung.
+- **Wi-Fi putus? Catatannya menunggu dulu**, lalu dikirim setelah tersambung.
+- **Kalian tahu versi berikutnya harus mengubah apa**, bukan menebak.
+
+## Masalahnya: yang salah bukan programnya
+
+Unit test membandingkan program dengan **permintaan**. Itu sudah lolos.
+
+Tapi siapa yang mengecek permintaannya? Waktu ditulis, semua mengira jam 5 sudah terang. Ternyata masih gelap. Yang tahu jawabannya cuma lapangan.
+
+## Cara yang biasa dipakai
+
+| Cara | Bagusnya | Kurangnya |
+|---|---|---|
+| Menunggu ada yang mengeluh | tidak perlu dibuat | kebanyakan orang diam saja, atau berhenti memakai |
+| Bertanya ke pengguna | tahu alasannya | orang sering lupa jam dan jumlahnya |
+| Serial Monitor | langsung terlihat | laptopnya harus menempel terus di alat |
+| Platform IoT dengan dashboard | grafiknya sudah jadi | perlu belajar platformnya, dan ada batas pemakaian gratis |
+| Kirim semua data tiap detik | lengkap | sehari 86.400 baris. Siapa yang mau baca? |
+
+Bertanya ke orangnya tetap penting. Nanti di langkah 7 kita juga melakukannya.
+
+## Idenya: catat yang perlu, kirim kalau bisa
+
+```mermaid
+flowchart TD
+  A["Tombol ditekan jam 05.10"] --> B["Dicatat di antrean"]
+  B -->|Wi-Fi ada| C["Dikirim ke Google Sheets"]
+  B -->|Wi-Fi putus| D["Tunggu semenit, coba lagi"]
+  D --> B
+  C --> E["Dihitung: 11 dari 14 hari"]
+  E --> F["Versi baru: menyala sampai jam 6"]
+```
+
+Mulainya dari **pertanyaan**, bukan dari data: jadwalnya sudah pas? Dari situ baru ketahuan yang perlu dicatat cuma waktu tombol ditekan.
+
+## Yang disiapkan
+
+- Board ESP32 dan kabel USB
+- 1 LED, 1 resistor 220 ohm, 1 tombol, breadboard, dan kabel jumper
+- VS Code dengan ekstensi PlatformIO
+- Akun Google
+- Wi-Fi 2,4 GHz. ESP32 biasa tidak bisa memakai 5 GHz.
 
 ## Tutorial: dari tombol sampai versi baru
 
@@ -15,14 +68,6 @@ Kita mulai dari program paling sederhana, lalu menambah satu hal di tiap langkah
 | 5 | Alat mengirim sendiri | baris baru muncul di Google Sheets |
 | 6 | Wi-Fi sengaja diputus | datanya tetap sampai |
 | 7 | Baca data, lalu buat versi baru | 8 unit test lolos |
-
-### Yang disiapkan
-
-- Board ESP32 dan kabel USB
-- 1 LED, 1 resistor 220 ohm, 1 tombol, breadboard, dan kabel jumper
-- VS Code dengan ekstensi PlatformIO
-- Akun Google
-- Wi-Fi 2,4 GHz. ESP32 biasa tidak bisa memakai 5 GHz.
 
 ### Langkah 0: ambil kodenya dan rangkai
 
@@ -281,6 +326,20 @@ git tag -a v1.3 -m "Menyala sampai jam 6 pagi"
 
 Selesai. Buat, uji, kirim, dengarkan, lalu berputar lagi.
 
+## Tantangan: jadikan punya kalian
+
+1. **Mudah: laporkan suhu chip.** Di `src/main.cpp`, tepat di bawah baris `catat(t, "hidup", ...)`, tambahkan:
+
+   ```cpp
+   catat(t, "suhu", temperatureRead());
+   ```
+
+   Upload, lalu lihat baris baru `suhu` di Google Sheets. Itu suhu **chip**, bukan suhu udara, dan di ESP32 biasa angkanya kurang teliti.
+2. **Sedang: buat pertanyaan sendiri.** Satu pertanyaan tentang alat kalian, satu kejadian yang dicatat. Contohnya: "Pompanya menyala berapa kali sehari?"
+3. **Sulit: catatan yang tahan mati listrik.** Sekarang antreannya di RAM, jadi hilang kalau listrik mati. Simpan di memori flash, tapi jangan terlalu sering menulis, karena flash bisa aus.
+
+Datanya bercerita sesuatu yang tidak kalian duga? Tulis di [Issues](https://github.com/hendrieepis/data-lapangan-esp32/issues).
+
 ## Kalau tidak berhasil
 
 | Yang muncul di monitor | Kemungkinannya |
@@ -331,3 +390,5 @@ Banyak baris `hidup` padahal tidak ada yang mencabut listrik berarti alatnya ser
 - Beri tahu orang di sekitar alat bahwa tombolnya dicatat, dan jangan mencatat nama.
 
 **Yang sudah diuji:** program langkah 1, 2, 3, dan 5 sudah dicoba di M5StickS3, sampai data masuk ke Google Sheets, termasuk saat server mati lalu hidup lagi. Versi ESP32 biasa baru diuji sampai kompilasi. Sensor cahaya asli belum dicoba.
+
+Ini kode untuk video episode 13 di playlist [belajar-github](https://www.youtube.com/playlist?list=PLVjcIQtGWufE).
