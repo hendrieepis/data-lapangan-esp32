@@ -290,6 +290,8 @@ Selesai. Buat, uji, kirim, dengarkan, lalu berputar lagi.
 | `gagal (-1)` atau angka minus lain | internetnya putus, atau alamatnya salah |
 | `gagal (404)` | alamatnya salah salin, atau deployment-nya sudah dihapus |
 
+Program sudah terpasang tapi tidak jalan, dan monitor menulis `waiting for download`? Board-nya masih di mode download. Tekan tombol reset sekali.
+
 ESP32-S3 dengan monitor kosong? Di `platformio.ini` bagian `[alat]`, ubah menjadi `build_flags = -DARDUINO_USB_CDC_ON_BOOT=1`.
 
 ## Alatnya sering mati sendiri?
@@ -328,4 +330,4 @@ Banyak baris `hidup` padahal tidak ada yang mencabut listrik berarti alatnya ser
 - Alamat dan kunci ikut masuk ke dalam firmware. Kalau firmware-nya dirilis publik, simpan keduanya di memori alat.
 - Beri tahu orang di sekitar alat bahwa tombolnya dicatat, dan jangan mencatat nama.
 
-**Yang sudah diuji:** program lengkapnya sudah dicoba di M5StickS3 sampai data masuk ke Google Sheets, termasuk saat server mati lalu hidup lagi. Program langkah 1 sampai 3 dan versi ESP32 biasa baru diuji sampai kompilasi. Sensor cahaya asli belum dicoba.
+**Yang sudah diuji:** program langkah 1, 2, 3, dan 5 sudah dicoba di M5StickS3, sampai data masuk ke Google Sheets, termasuk saat server mati lalu hidup lagi. Versi ESP32 biasa baru diuji sampai kompilasi. Sensor cahaya asli belum dicoba.
