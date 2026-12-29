@@ -2,16 +2,11 @@
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
+#include "pin.h"
 #include "lampu.h"
 #include "catatan.h"
 #include "secrets.h"
 
-// Sesuaikan dengan rangkaian kalian, atau isi lewat build_flags.
-#ifndef PIN_LAMPU
-#define PIN_LAMPU 5
-#define PIN_TOMBOL 4
-#define PIN_CAHAYA 34
-#endif
 #ifndef JAM_CAHAYA
 #define JAM_CAHAYA 12
 #endif
