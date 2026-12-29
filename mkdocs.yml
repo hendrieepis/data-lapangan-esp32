@@ -1,0 +1,20 @@
+site_name: Data Lapangan ESP32
+site_url: https://hendrieepis.github.io/data-lapangan-esp32/
+site_description: ESP32 mencatat kejadian di lapangan dan mengirimnya ke Google Sheets
+repo_url: https://github.com/hendrieepis/data-lapangan-esp32
+edit_uri: ""
+theme:
+  name: readthedocs
+  locale: id
+  navigation_depth: 3
+extra_css: [gaya.css]
+markdown_extensions: [admonition, attr_list, md_in_html]
+validation:
+  anchors: warn
+nav:
+  - "Kenapa menarik": index.md
+  - "Yang disiapkan": persiapan.md
+  - "Langkah demi langkah": langkah.md
+  - "Tantangan": tantangan.md
+  - "Kalau ada masalah": masalah.md
+  - "Catatan": catatan.md
