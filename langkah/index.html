@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/data-lapangan-esp32/langkah/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Langkah demi langkah - Data Lapangan ESP32</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Langkah demi langkah";
+        var mkdocs_page_input_path = "langkah.md";
+        var mkdocs_page_url = "/data-lapangan-esp32/langkah/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Data Lapangan ESP32
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa menarik</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Langkah demi langkah</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-0-ambil-kodenya-dan-rangkai">Langkah 0: ambil kodenya dan rangkai</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-1-tombol-menyalakan-lampu">Langkah 1: tombol menyalakan lampu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-2-catat-jangan-langsung-kirim">Langkah 2: catat, jangan langsung kirim</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-3-simpan-wi-fi-di-alat">Langkah 3: simpan Wi-Fi di alat</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-4-siapkan-google-sheets">Langkah 4: siapkan Google Sheets</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-5-alat-mengirim-sendiri">Langkah 5: alat mengirim sendiri</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-6-sengaja-putuskan-wi-fi">Langkah 6: sengaja putuskan Wi-Fi</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#langkah-7-dari-data-ke-versi-baru">Langkah 7: dari data ke versi baru</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">Kalau ada masalah</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../catatan/">Catatan</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Data Lapangan ESP32</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">Langkah demi langkah</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="tutorial-dari-tombol-sampai-versi-baru">Tutorial: dari tombol sampai versi baru</h1>
+<p>Kita mulai dari program paling sederhana, lalu menambah satu hal di tiap langkah. Jangan lanjut sebelum langkah yang sekarang berhasil.</p>
+<table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Yang dikerjakan</th>
+<th>Tandanya berhasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tombol menyalakan lampu</td>
+<td>muncul <code>Lampu menyala</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tekanan tombol dicatat di antrean</td>
+<td>muncul <code>antrean: 1</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Simpan Wi-Fi di alat</td>
+<td>muncul <code>Wi-Fi tersimpan</code> dan jam yang benar</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Siapkan Google Sheets</td>
+<td>percobaan dari laptop dijawab <code>ok</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Alat mengirim sendiri</td>
+<td>baris baru muncul di Google Sheets</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Wi-Fi sengaja diputus</td>
+<td>datanya tetap sampai</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Baca data, lalu buat versi baru</td>
+<td>8 unit test lolos</td>
+</tr>
+</tbody>
+</table>
+<h2 id="langkah-0-ambil-kodenya-dan-rangkai">Langkah 0: ambil kodenya dan rangkai</h2>
+<pre><code class="language-bash">git clone https://github.com/hendrieepis/data-lapangan-esp32.git
+cd data-lapangan-esp32
+</code></pre>
+<p>Belum pernah pakai Git? Klik <strong>Code</strong>, <strong>Download ZIP</strong>, lalu ekstrak. Buka foldernya di VS Code.</p>
+<p>Rangkaiannya:</p>
+<table>
+<thead>
+<tr>
+<th>Dari</th>
+<th>Ke</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPIO 5</td>
+<td>resistor 220 ohm, lalu kaki panjang LED</td>
+</tr>
+<tr>
+<td>kaki pendek LED</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>GPIO 4</td>
+<td>salah satu kaki tombol</td>
+</tr>
+<tr>
+<td>kaki tombol yang satunya</td>
+<td>GND</td>
+</tr>
+</tbody>
+</table>
+<p>Pin-nya beda? Ganti di <code>include/pin.h</code>. Board-nya bukan ESP32 biasa? Ganti <code>board</code> di <code>platformio.ini</code>, bagian <code>[alat]</code>. Cukup sekali, semua langkah ikut.</p>
+<p>Semua perintah di bawah diketik di <strong>terminal PlatformIO</strong>: klik ikon PlatformIO di kiri, lalu <strong>Quick Access</strong>, <strong>Miscellaneous</strong>, <strong>New Terminal</strong>.</p>
+<h2 id="langkah-1-tombol-menyalakan-lampu">Langkah 1: tombol menyalakan lampu</h2>
+<p>Belum ada Wi-Fi. Kita pastikan dulu rangkaiannya benar.</p>
+<pre><code class="language-bash">pio run -e langkah1 -t upload
+pio device monitor
+</code></pre>
+<p>Tekan tombolnya beberapa kali. LED menyala dan mati bergantian, dan muncul:</p>
+<pre><code>Lampu menyala
+Lampu mati
+Lampu menyala
+</code></pre>
+<p>Tekan <strong>Ctrl+C</strong> untuk keluar dari monitor sebelum upload berikutnya.</p>
+<p>Tulisannya muncul tapi LED-nya diam? LED-nya mungkin terbalik. Tidak muncul apa-apa? Periksa kabel tombol ke GPIO 4 dan GND.</p>
+<h2 id="langkah-2-catat-jangan-langsung-kirim">Langkah 2: catat, jangan langsung kirim</h2>
+<pre><code class="language-bash">pio run -e langkah2 -t upload
+pio device monitor
+</code></pre>
+<p>Tekan tombolnya tiga kali:</p>
+<pre><code>detik 4, tombol, 1 | antrean: 1
+detik 8, tombol, 0 | antrean: 2
+detik 12, tombol, 1 | antrean: 3
+</code></pre>
+<p>Angka <code>1</code> artinya lampu dinyalakan, <code>0</code> artinya dimatikan. Bedanya dengan langkah 1 cuma satu baris:</p>
+<pre><code class="language-cpp">catat(millis() / 1000, &quot;tombol&quot;, menyala);
+</code></pre>
+<p>Antreannya bertambah terus karena belum ada yang mengirim. Kenapa tidak langsung dikirim? Karena Wi-Fi bisa putus. Kalau dicatat dulu, datanya masih ada.</p>
+<h2 id="langkah-3-simpan-wi-fi-di-alat">Langkah 3: simpan Wi-Fi di alat</h2>
+<ol>
+<li>
+<p>Salin file contohnya:</p>
+<pre><code>cp include/secrets.h.contoh include/secrets.h
+</code></pre>
+</li>
+<li>
+<p>Buka <code>include/secrets.h</code>, lalu isi <code>WIFI_NAMA</code> dan <code>WIFI_SANDI</code>. Yang lain biarkan dulu.</p>
+</li>
+<li>Upload:<pre><code>pio run -e langkah3 -t upload
+pio device monitor
+</code></pre>
+</li>
+</ol>
+<p>Hasilnya:</p>
+<pre><code>Menunggu Wi-Fi...
+Wi-Fi tersimpan
+Sekarang jam 14:25
+</code></pre>
+<p>Cocokkan jamnya dengan jam kalian. Di luar WIB? Ganti <code>"WIB-7"</code> menjadi <code>"WITA-8"</code> atau <code>"WIT-9"</code>, di <code>tutorial/3_wifi.cpp</code> dan <code>src/main.cpp</code>.</p>
+<p>Terus <code>Menunggu Wi-Fi...</code>? Periksa nama dan password-nya, huruf besar dan kecil berpengaruh.</p>
+<p><code>secrets.h</code> sudah ada di <code>.gitignore</code>, jadi tidak ikut ke GitHub. Mulai sekarang jangan pakai <strong>Erase Flash</strong>, karena Wi-Fi yang tersimpan ikut terhapus.</p>
+<h2 id="langkah-4-siapkan-google-sheets">Langkah 4: siapkan Google Sheets</h2>
+<p><strong>4a. Buat tabelnya.</strong> Buka <a href="https://sheets.new">sheets.new</a>, beri nama <code>Data Lampu Taman</code>, lalu isi baris pertama:</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>waktu</td>
+<td>alat</td>
+<td>versi</td>
+<td>kejadian</td>
+<td>nilai</td>
+</tr>
+</tbody>
+</table>
+<p><strong>4b. Buka Apps Script.</strong> Klik <strong>Extensions</strong>, lalu <strong>Apps Script</strong>.</p>
+<p><img alt="Menu Extensions, lalu Apps Script" src="../gambar/1-apps-script.png" width="380" /></p>
+<p><strong>4c. Tempel kodenya.</strong> Hapus semua isi yang ada, lalu tempel isi <a href="https://github.com/hendrieepis/data-lapangan-esp32/blob/main/google-sheets/Kode.gs"><code>google-sheets/Kode.gs</code></a>.</p>
+<p><img alt="Editor Apps Script, tempel kode di bagian kanan" src="../gambar/2-tempel.png" width="700" /></p>
+<p>Di baris <code>const KUNCI</code>, ganti tulisannya dengan kata acak buatan sendiri. Pakai huruf dan angka saja, tanpa spasi. Setelah itu klik ikon simpan.</p>
+<p><strong>4d. Pasang.</strong> Klik <strong>Deploy</strong>, lalu <strong>New deployment</strong>.</p>
+<p><img alt="Menu Deploy, lalu New deployment" src="../gambar/3-deploy.png" width="260" /></p>
+<ol>
+<li>Klik ikon gerigi di sebelah <em>Select type</em>, pilih <strong>Web app</strong>.</li>
+<li><em>Execute as</em>: <strong>Me</strong>.</li>
+<li><em>Who has access</em>: <strong>Anyone</strong>. Bukan <em>Anyone with Google account</em>, karena ESP32 tidak bisa login.</li>
+<li>Klik <strong>Deploy</strong>, lalu <strong>Authorize access</strong> dan pilih akun kalian.</li>
+<li>Muncul <em>Google hasn't verified this app</em>? Itu wajar, karena programnya buatan kalian sendiri. Klik <strong>Advanced</strong>, lalu <strong>Go to ... (unsafe)</strong>, lalu <strong>Allow</strong>.</li>
+<li>Salin <strong>Web app URL</strong>, yang berakhiran <code>/exec</code>.</li>
+</ol>
+<p><strong>4e. Isi alamat dan kunci.</strong> Di <code>include/secrets.h</code>, isi <code>ALAMAT</code> dengan alamat tadi dan <code>KUNCI</code> dengan kata acak yang sama.</p>
+<p><strong>4f. Coba dari laptop dulu.</strong> Jadi kalau nanti ada masalah, kalian tahu salahnya di Google atau di alat. Ganti <code>ALAMAT</code> dan <code>KUNCI</code>, lalu jalankan dalam satu baris:</p>
+<pre><code class="language-bash">curl -L -d &quot;kunci=KUNCI&amp;waktu=1790000000&amp;alat=laptop&amp;versi=coba&amp;kejadian=tes&amp;nilai=1&quot; &quot;ALAMAT&quot;
+</code></pre>
+<p>Di Windows, tulis <code>curl.exe</code>, bukan <code>curl</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Jawabannya</th>
+<th>Artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ok</code></td>
+<td>berhasil, ada satu baris baru di Google Sheets. Hapus saja barisnya.</td>
+</tr>
+<tr>
+<td><code>ditolak</code></td>
+<td>kuncinya beda dengan yang di Apps Script</td>
+</tr>
+<tr>
+<td>halaman HTML panjang</td>
+<td>aksesnya belum <strong>Anyone</strong>, atau alamatnya salah salin</td>
+</tr>
+</tbody>
+</table>
+<p>Mengubah <code>Kode.gs</code> lagi? Menyimpan saja tidak cukup. Klik <strong>Deploy</strong>, <strong>Manage deployments</strong>, ikon pensil, lalu di <em>Version</em> pilih <strong>New version</strong> dan klik <strong>Deploy</strong>. Alamatnya tetap sama.</p>
+<h2 id="langkah-5-alat-mengirim-sendiri">Langkah 5: alat mengirim sendiri</h2>
+<p>Sekarang program lengkapnya, <code>src/main.cpp</code>:</p>
+<pre><code class="language-bash">pio run -e lampu -t upload
+pio device monitor
+</code></pre>
+<p>Tunggu beberapa detik, lalu tekan tombolnya sekali:</p>
+<pre><code>kirim hidup: ok (200), sisa antrean 0
+kirim tombol: ok (200), sisa antrean 0
+</code></pre>
+<p>Mencobanya antara jam 6 sore dan jam 5 pagi? Lampunya sudah menyala sesuai jadwal, jadi tekanan pertama mematikannya dan nilainya <code>0</code>.</p>
+<p>Buka Google Sheets. Barisnya sudah masuk:</p>
+<table>
+<thead>
+<tr>
+<th>waktu</th>
+<th>alat</th>
+<th>versi</th>
+<th>kejadian</th>
+<th>nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>29/12/2026 14:30</td>
+<td>taman-01</td>
+<td>v1.2</td>
+<td>hidup</td>
+<td>1</td>
+</tr>
+<tr>
+<td>29/12/2026 14:31</td>
+<td>taman-01</td>
+<td>v1.2</td>
+<td>tombol</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Kolom waktu cuma menampilkan tanggal? Pilih kolom A, lalu <strong>Format</strong>, <strong>Number</strong>, <strong>Date time</strong>. Jamnya beda? Samakan zona waktunya di <strong>File</strong>, <strong>Settings</strong>.</p>
+<p>Tiga kejadian yang dicatat, dan pertanyaan yang dijawabnya:</p>
+<table>
+<thead>
+<tr>
+<th>Kejadian</th>
+<th>Pertanyaannya</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tombol</code></td>
+<td>Jadwalnya sudah pas?</td>
+<td>1 = dinyalakan, 0 = dimatikan</td>
+</tr>
+<tr>
+<td><code>cahaya</code></td>
+<td>Sensornya masih sehat?</td>
+<td>angka sensor, sekali sehari jam 12 siang</td>
+</tr>
+<tr>
+<td><code>hidup</code></td>
+<td>Alatnya sering mati sendiri?</td>
+<td>sebab menyala, lihat <a href="../masalah/#alatnya-sering-mati-sendiri">tabelnya</a></td>
+</tr>
+</tbody>
+</table>
+<p>Belum memasang sensor cahaya? Abaikan baris <code>cahaya</code>, angkanya tidak ada artinya.</p>
+<h2 id="langkah-6-sengaja-putuskan-wi-fi">Langkah 6: sengaja putuskan Wi-Fi</h2>
+<ol>
+<li>Matikan hotspot atau router. USB tetap terpasang.</li>
+<li>Tekan tombolnya tiga kali, lalu catat jamnya.</li>
+<li>Tunggu dua menit, lalu nyalakan lagi Wi-Fi-nya.</li>
+</ol>
+<p>Setelah tersambung, ketiga barisnya masuk ke Google Sheets. Perhatikan kolom waktunya: yang tercatat jam tombol <strong>ditekan</strong>, bukan jam data dikirim. Itulah gunanya antrean.</p>
+<p>Yang membuatnya aman cuma baris ini di <code>src/main.cpp</code>:</p>
+<pre><code class="language-cpp">if (kirim(antre[0])) buangTerlama();
+</code></pre>
+<p>Dibuang hanya kalau sudah sampai. Kalau gagal, semenit lagi dicoba.</p>
+<h2 id="langkah-7-dari-data-ke-versi-baru">Langkah 7: dari data ke versi baru</h2>
+<p><strong>7a. Pakai data contoh.</strong> Mengumpulkan data sendiri butuh dua minggu, jadi untuk latihan pakai <a href="https://github.com/hendrieepis/data-lapangan-esp32/blob/main/simulasi/data.csv"><code>simulasi/data.csv</code></a>. Ini <strong>data simulasi</strong>, bukan dari taman sungguhan. Buat Google Sheets baru, lalu <strong>File</strong>, <strong>Import</strong>, <strong>Upload</strong>.</p>
+<p><strong>7b. Hitung.</strong> Di sel kosong, ketik:</p>
+<pre><code>=COUNTIFS(C:C,&quot;v1.2&quot;,D:D,&quot;tombol&quot;,E:E,1)
+</code></pre>
+<p>Hasilnya <code>11</code>. Dari 14 hari yang diamati, 11 hari lampunya dinyalakan lagi, semuanya sekitar jam 5 pagi. Muncul <em>error</em>? Ganti koma dengan titik koma.</p>
+<p><strong>7c. Tanya orangnya.</strong> Data cuma bilang <em>apa</em>, bukan <em>kenapa</em>. Di cerita ini, penjaga taman menyapu mulai jam 5 dan masih gelap. Jadi permintaannya berubah: lampu menyala sampai jam 6.</p>
+<p><strong>7d. Tulis Issue</strong> di GitHub: datanya apa, sebabnya apa, usulnya apa.</p>
+<p><strong>7e. Ganti unit test dulu.</strong> Di <code>test/test_lampu/test_lampu.cpp</code>, ganti fungsi <code>jam_5_mati</code> dengan dua fungsi ini:</p>
+<pre><code class="language-cpp">void jam_5_menyala()  { TEST_ASSERT_TRUE(harusMenyala(5)); }
+void jam_6_mati()     { TEST_ASSERT_FALSE(harusMenyala(6)); }
+</code></pre>
+<p>Di bagian bawah, ganti <code>RUN_TEST(jam_5_mati);</code> dengan:</p>
+<pre><code class="language-cpp">RUN_TEST(jam_5_menyala);
+RUN_TEST(jam_6_mati);
+</code></pre>
+<p>Jalankan di laptop. Alatnya tidak perlu dicolok:</p>
+<pre><code class="language-bash">pio test -e laptop
+</code></pre>
+<pre><code>jam_5_menyala: Expected TRUE Was FALSE  [FAILED]
+8 test cases: 1 failed, 7 succeeded
+</code></pre>
+<p>Gagal itu <strong>benar</strong>, karena kodenya memang belum diganti. Di Windows, perintah ini membutuhkan GCC.</p>
+<p><strong>7f. Baru ganti kodenya.</strong> Di <code>include/lampu.h</code>, ganti <code>jam &lt; 5</code> menjadi <code>jam &lt; 6</code>, lalu jalankan lagi:</p>
+<pre><code>8 test cases: 8 succeeded
+</code></pre>
+<p><strong>7g. Naikkan versinya.</strong> Di <code>platformio.ini</code>, bagian <code>[env:lampu]</code>, ganti <code>v1.2</code> menjadi <code>v1.3</code>. Upload, lalu simpan di Git:</p>
+<pre><code class="language-bash">pio run -e lampu -t upload
+git commit -am &quot;Lampu menyala sampai jam 6 pagi&quot;
+git tag -a v1.3 -m &quot;Menyala sampai jam 6 pagi&quot;
+</code></pre>
+<p><strong>7h. Lihat datanya lagi.</strong> Di data contoh, ganti <code>v1.2</code> di rumus tadi menjadi <code>v1.3</code>. Hasilnya <code>1</code>. Dari 11 hari turun jadi 1 hari, berarti perbaikannya kena. Kalau angkanya tidak turun, berarti tebakan kita salah, dan itu juga berguna karena ketahuan.</p>
+<p>Selesai. Buat, uji, kirim, dengarkan, lalu berputar lagi.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../persiapan/" class="btn btn-neutral float-left" title="Yang disiapkan"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../tantangan/" class="btn btn-neutral float-right" title="Tantangan">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/data-lapangan-esp32" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../persiapan/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../tantangan/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
